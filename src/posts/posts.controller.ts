@@ -2,6 +2,8 @@ import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPip
 import { PostsService } from './posts.service';
 import type { Post as PostInterface } from './interfaces/post.interface';
 import { CreatePostDto } from './dto/create-post.dto';
+import { UpdatePostDto } from './dto/update-post.dto';
+import { PostExistPipe } from './pipes/post-exist.pipe';
 
 
 
@@ -22,7 +24,7 @@ export class PostsController {
     }
     
     @Get(':id')
-    findPostById( @Param('id' , ParseIntPipe) id: number ): PostInterface{
+    findPostById( @Param('id' , ParseIntPipe , PostExistPipe) id: number ): PostInterface{
         return this.postsService.findPostById( id );
     }
 
@@ -33,14 +35,14 @@ export class PostsController {
     }
 
     @Put('update/:id')
-    updatePost(@Param('id' , ParseIntPipe) id: number , 
-    @Body() updatePostData: Partial<Omit<PostInterface , 'id' | 'createdAt'>>): PostInterface{
+    updatePost(@Param('id' , ParseIntPipe , PostExistPipe) id: number , 
+    @Body() updatePostData: UpdatePostDto ): PostInterface{
         return this.postsService.updatePost( id , updatePostData );
     }
 
     @Delete('delete/:id')
     @HttpCode(HttpStatus.OK)
-    deletePost( @Param('id' , ParseIntPipe) id: number ): { message: string } {
+    deletePost( @Param('id' , ParseIntPipe , PostExistPipe) id: number ): { message: string } {
         return this.postsService.deletePost( id );
     }
 
