@@ -7,12 +7,12 @@ export class PostExistPipe implements PipeTransform{
 
     constructor( private readonly postsService: PostsService ){}
 
-    transform(value: any, metadata: ArgumentMetadata) {
+    async transform(value: any, metadata: ArgumentMetadata) {
         try {
-            this.postsService.findPostById( Number(value) );
-
+            await this.postsService.findPostById(Number(value));
         } catch (error) {
-            throw new NotFoundException(`Post with ID ${value} not found and it saying from custom pipe`);
+            // Re-throw with a clear 404 message while staying inside the request flow
+            throw new NotFoundException(`Post with ID ${value} not found`);
         }
         return value;
     }
