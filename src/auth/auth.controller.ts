@@ -8,6 +8,7 @@ import { CurrentUser } from './decorators/current-user.decorators';
 import { use } from 'passport';
 import { Roles } from './decorators/roles.decorators';
 import { RolesGuard } from './guards/roles.guard';
+import { LoginThrottlerGuard } from './guards/login-throttler.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -19,6 +20,7 @@ export class AuthController {
         return this.authService.registerUser(registerDto);
     }
 
+    @UseGuards(LoginThrottlerGuard)
     @Post('login')
     async loginUser(@Body() loginDto: LoginDto) {
         return this.authService.loginUser(loginDto);

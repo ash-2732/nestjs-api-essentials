@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { UserEntity } from "./user.entity";
 
 @Entity()
 export class PostEntity{
@@ -11,8 +12,9 @@ export class PostEntity{
     @Column({ type: 'text' })
     content: string;
 
-    @Column()
-    author: string;
+
+    @ManyToOne(() => UserEntity , ( user ) => user.posts)
+    author: UserEntity;
 
     @CreateDateColumn()
     createdAt: Date;

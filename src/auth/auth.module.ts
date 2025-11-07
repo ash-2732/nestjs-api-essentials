@@ -8,6 +8,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { RolesGuard } from './guards/roles.guard';
 
+
 @Module({
   
   imports: [
@@ -19,7 +20,7 @@ import { RolesGuard } from './guards/roles.guard';
 
     ],
   controllers: [AuthController],
-  providers: [AuthService , JwtStrategy , RolesGuard],
+  providers: [AuthService , JwtStrategy , RolesGuard ],
   exports: [AuthService , RolesGuard],
 })
 export class AuthModule {}
