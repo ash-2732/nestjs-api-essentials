@@ -10,6 +10,8 @@ import { CurrentUser } from 'src/auth/decorators/current-user.decorators';
 import { Roles } from 'src/auth/decorators/roles.decorators';
 import { UserRole } from './entities/user.entity';
 import { RolesGuard } from 'src/auth/guards/roles.guard';
+import { FindPostQueryDto } from './dto/find-post-query.dto';
+import { PaginatedResponseInterface } from 'src/common/interfaces/paginated-response.interface';
 
 
 
@@ -19,8 +21,10 @@ export class PostsController {
     constructor( private readonly postsService: PostsService ) { }
 
     @Get()
-    findAll(): Promise<PostEntity[]>{
-        return this.postsService.findAll();
+    findAll(
+        @Query() query : FindPostQueryDto
+    ): Promise<PaginatedResponseInterface<PostEntity>> {
+        return this.postsService.findAll(query);
     }
     
     @Get(':id')
